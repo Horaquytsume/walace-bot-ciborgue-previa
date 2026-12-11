@@ -1175,7 +1175,12 @@ body[data-motion="none"] .avatar.talk .eq span{height:12px}
 .avatar-inner.glb-ready .p-idle,.avatar-inner.glb-ready[data-pose="idle"] .p-idle{transform:scale(1)}
 </style>
 
-<!-- Dependência web viewer fixada em versão; o GLB continua sendo servido localmente. -->
+<!-- A configuração global precisa existir antes de o parser criar o primeiro <model-viewer>. -->
+<script>
+  self.ModelViewerElement = self.ModelViewerElement || {};
+  self.ModelViewerElement.meshoptDecoderLocation = 'https://cdn.jsdelivr.net/npm/meshoptimizer@0.22.0/meshopt_decoder.js';
+</script>
+<!-- Dependências web fixadas; o GLB continua sendo servido localmente. -->
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
 <script>
 /* Carrega as partes locais uma vez, forma um Blob binário compartilhado e conserva a arte antiga como fallback. */
@@ -1428,12 +1433,53 @@ var SFX_WAV={
  click:"data:audio/wav;base64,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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
 };
 
+/* Preview-only persistence: the original site uses unprefixed keys on this same origin. */
+var PREVIEW_STORAGE_PREFIX="walace-bot-3d-preview:v1:";
+var PREVIEW_STORAGE_NAMES=["cfg","stars","done","lesson-resume"];
+function createPreviewStorage(backend,audit){
+ function fullKey(name){
+  if(PREVIEW_STORAGE_NAMES.indexOf(name)<0)throw new Error("Chave fora do namespace da prévia");
+  return PREVIEW_STORAGE_PREFIX+name;
+ }
+ return {
+  getItem:function(name){var key=fullKey(name);if(audit)audit.push(["get",key]);return backend.getItem(key)},
+  setItem:function(name,value){var key=fullKey(name);if(audit)audit.push(["set",key]);return backend.setItem(key,value)},
+  removeItem:function(name){var key=fullKey(name);if(audit)audit.push(["remove",key]);return backend.removeItem(key)}
+ };
+}
+var previewStorage=createPreviewStorage({
+ getItem:function(key){return window.localStorage.getItem(key)},
+ setItem:function(key,value){return window.localStorage.setItem(key,value)},
+ removeItem:function(key){return window.localStorage.removeItem(key)}
+});
+/* Inline regression test: logical legacy names are rejected before the backing store is called. */
+function testPreviewStorageIsolation(){
+ var calls=[],memory={},fake={
+  getItem:function(key){calls.push(["get",key]);return Object.prototype.hasOwnProperty.call(memory,key)?memory[key]:null},
+  setItem:function(key,value){calls.push(["set",key]);memory[key]=String(value)},
+  removeItem:function(key){calls.push(["remove",key]);delete memory[key]}
+ };
+ var testStore=createPreviewStorage(fake,calls);
+ PREVIEW_STORAGE_NAMES.forEach(function(name){
+  testStore.setItem(name,"test");
+  if(testStore.getItem(name)!=="test")throw new Error("Teste de leitura/gravação isolada falhou: "+name);
+  testStore.removeItem(name);
+ });
+ ["robi-cfg","robi-stars","walace-done","walace-lesson-resume-v1"].forEach(function(oldName){
+  var rejected=false;try{testStore.getItem(oldName)}catch(e){rejected=true}
+  if(!rejected)throw new Error("Nome de armazenamento original foi aceito: "+oldName);
+ });
+ if(calls.some(function(call){return call[1].indexOf(PREVIEW_STORAGE_PREFIX)!==0}))throw new Error("Acesso fora do namespace isolado");
+ return true;
+}
+if(!testPreviewStorageIsolation())throw new Error("Isolamento de armazenamento da prévia falhou");
+
 /* Safe configuration & persisted progress */
 var cfg={rate:.8,motion:"full",theme:"auto",easy:false,big:false,voice:true,sfx:true,naturalVoice:true,vname:""};
 var motionExplicit=false;
 var stars=0,doneLessons={};
 try{
- var rawCfg=JSON.parse(localStorage.getItem("robi-cfg")||"{}");
+ var rawCfg=JSON.parse(previewStorage.getItem("cfg")||"{}");
  if(rawCfg&&typeof rawCfg==="object"){
   motionExplicit=Object.prototype.hasOwnProperty.call(rawCfg,"motion");
   Object.assign(cfg,rawCfg);
@@ -1448,17 +1494,17 @@ try{
  cfg.sfx=cfg.sfx!==false;
  cfg.naturalVoice=cfg.naturalVoice!==false;
 
- var stNum=+localStorage.getItem("robi-stars");
+ var stNum=+previewStorage.getItem("stars");
  stars=(isFinite(stNum)&&stNum>=0)?Math.floor(stNum):0;
- var rawDone=JSON.parse(localStorage.getItem("walace-done")||"{}");
+ var rawDone=JSON.parse(previewStorage.getItem("done")||"{}");
  if(rawDone&&typeof rawDone==="object")doneLessons=rawDone;
 }catch(e){}
 
 function save(){
  try{
-  localStorage.setItem("robi-cfg",JSON.stringify(cfg));
-  localStorage.setItem("robi-stars",String(stars));
-  localStorage.setItem("walace-done",JSON.stringify(doneLessons));
+  previewStorage.setItem("cfg",JSON.stringify(cfg));
+  previewStorage.setItem("stars",String(stars));
+  previewStorage.setItem("done",JSON.stringify(doneLessons));
  }catch(e){resumeWarning()}
 }
 
@@ -1983,7 +2029,7 @@ $("#bExitLesson").onclick=function(){
  else menu();
 };
 
-var RESUME_KEY="walace-lesson-resume-v1",resumeWarned=false;
+var RESUME_KEY="lesson-resume",resumeWarned=false;
 function resumeWarning(){
  if(resumeWarned)return;
  resumeWarned=true;
@@ -2010,14 +2056,14 @@ function makeResumeRecord(){
 function saveResume(){
  var record=makeResumeRecord();
  if(!record)return;
- try{localStorage.setItem(RESUME_KEY,JSON.stringify(record))}catch(e){resumeWarning()}
+ try{previewStorage.setItem(RESUME_KEY,JSON.stringify(record))}catch(e){resumeWarning()}
 }
 function clearResume(){
- try{localStorage.removeItem(RESUME_KEY)}catch(e){resumeWarning()}
+ try{previewStorage.removeItem(RESUME_KEY)}catch(e){resumeWarning()}
 }
 function readResume(){
  var raw;
- try{raw=localStorage.getItem(RESUME_KEY)}catch(e){resumeWarning();return null}
+ try{raw=previewStorage.getItem(RESUME_KEY)}catch(e){resumeWarning();return null}
  if(!raw)return null;
  try{
   var r=JSON.parse(raw);
