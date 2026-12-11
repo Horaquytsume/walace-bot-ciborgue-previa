@@ -1,0 +1,1 @@
+Prévia pública separada do Walace Bot com modelo 3D.
